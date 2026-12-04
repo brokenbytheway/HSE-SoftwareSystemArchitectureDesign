@@ -7,7 +7,7 @@
 | **Студент** | Коссе Леон Александрович |
 | **Группа** | РИС-23-2 |
 | **Вариант** | №40 - Система продажи билетов, записи на экскурсии и управления событиями музея |
-| **Ссылка на ЛР №1** | [Отчёт по лабораторной работе №1](./Lab%20Work%20%E2%84%961/docs/LAB_1_REPORT.md); [README с постановкой задачи](./README.md) |
+| **Ссылка на ЛР №1** | [Отчёт по лабораторной работе №1](https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign/blob/lab-1/Lab%20Work%20%E2%84%961/docs/LAB_1_REPORT.md) |
 | **Репозиторий** | https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign |
 | **Инструмент диаграмм** | C4-PlantUML  |
 
@@ -40,7 +40,7 @@
 
 ### Диаграмма
 
-![System Context](./docs/c4/01-context.png)
+![System Context](./c4/01-context.png)
 
 ### Описание элементов
 
@@ -79,7 +79,7 @@
 
 ### Диаграмма
 
-![Containers](./docs/c4/02-containers.png)
+![Containers](./c4/02-containers.png)
 
 ### Описание контейнеров
 
@@ -104,7 +104,7 @@
 
 ### Диаграмма
 
-![Components API](./docs/c4/03-components-api.png)
+![Components API](./c4/03-components-api.png)
 
 ### Описание компонентов
 
@@ -131,7 +131,7 @@
 
 ### Диаграмма
 
-![Components Worker](./docs/c4/04-components-worker.png)
+![Components Worker](./c4/04-components-worker.png)
 
 ### Описание компонентов
 
