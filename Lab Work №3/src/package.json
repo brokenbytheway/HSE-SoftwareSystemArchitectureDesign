@@ -5,7 +5,7 @@
   "engines": { "node": ">=26" },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/src/server/main.js",
+    "start": "node dist/server/main.js",
     "demo": "node dist/tests/demo.js",
     "test": "npm run build && node --test dist/tests/sales.test.js"
   },
