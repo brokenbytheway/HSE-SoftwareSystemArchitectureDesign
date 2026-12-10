@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
-import { createApp, demoSecret } from "../src/server/app";
-import { PaymentGateway } from "../src/server/integrations/payment.client";
+import { createApp, demoSecret } from "../server/app";
+import { PaymentGateway } from "../server/integrations/payment.client";
 
 export const sampleOrder = {
   visitDate: "2030-05-18",
