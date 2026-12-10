@@ -28,7 +28,7 @@
 
 1. [Диаграмма контейнеров](#1-диаграмма-контейнеров)
 2. [Диаграмма компонентов](#2-диаграмма-компонентов)
-3. [Диаграмма последовательностей](#3-диаграмма-последовательностей)
+3. [Диаграмма последовательности](#3-диаграмма-последовательности)
 4. [Модель базы данных](#4-модель-базы-данных)
 5. [Применение основных принципов разработки](#5-применение-основных-принципов-разработки)
 6. [Дополнительные принципы разработки](#6-дополнительные-принципы-разработки)
@@ -276,16 +276,16 @@ erDiagram
 
 | Принцип | Где применён | Фрагмент кода | Что даёт |
 |---|---|---|---|
-| 5.1 KISS — «делай проще» | [SalesService.createOrder](./src/server/services/sales.service.ts) | `if (!orderId) throw new ConflictException({ code: "SLOT_UNAVAILABLE", message: "Нет мест на выбранный сеанс" });` | Если бронь не создана, сервис сразу возвращает HTTP 409. Платёжная сессия открывается только для заказа с занятыми местами. |
-| 5.2 YAGNI — «не понадобится — не делай» | [JobPublisher.enqueueTurnstileSync](./src/server/queue/job-publisher.ts) | `this.pending.set(orderId, { ticketIds });` | Для завершения покупки достаточно поставить одну задачу с идентификаторами билетов. Обмен с устройствами относится к фоновому воркеру из модели C4. |
-| 5.3 DRY — «не повторяйся» | [TicketRepository.cancelPendingOrder](./src/server/repositories/ticket.repository.ts) | `await this.cancelPendingOrder(orderId, tx);` | При отклонённом платеже и при сбое создания сессии один метод отменяет заказ и возвращает места. Условие `status = 'PENDING'` защищает от повторного освобождения. |
-| 5.4 SRP — единственная ответственность | [PricingService.calculatePrice](./src/server/domain/pricing.service.ts) | `const discount = Math.round(base * tariff.discountBasisPoints / 10_000);` | Правило округления скидки сосредоточено в расчёте цены. Его можно проверить на сумме в копейках отдельно от бронирования, HTTP и платежей. |
-| 5.5 OCP — открытость/закрытость | [Выбор льготы в TicketRepository](./src/server/repositories/ticket.repository.ts) | `ON link.ticket_type_id = tt.id AND d.benefit_code = $2` | Новую процентную льготу добавляют записью с кодом, ставкой и сроком действия и связывают с нужным типом билета. Формула цены и сценарий покупки остаются общими для всех таких льгот. |
-| 5.6 LSP — подстановка Барбары Лисков | [Контрактный тест покупки](./tests/sales.test.ts) | `for (const gateway of [new PaymentClient(), new RecordingGateway()]) {` | Обе реализации возвращают идентификатор и ссылку на платёжную сессию. Один и тот же HTTP-тест с каждой из них получает два билета и одну задачу даже после повторного webhook. |
-| 5.7 ISP — разделение интерфейсов | [Интерфейс TariffReader](./src/server/domain/pricing.service.ts) | `constructor(private readonly tariffs: TariffReader) {}` | Для расчёта цены нужен только метод чтения тарифа и льготы. В тесте округления достаточно предоставить этот метод. |
-| 5.8 DIP — инверсия зависимостей | [Конструктор SalesService](./src/server/services/sales.service.ts) | `private readonly payments: PaymentGateway,` | Сервис продаж создаёт платёж через контракт. Конкретный адаптер передаётся при сборке приложения, поэтому его можно заменить в тесте без изменения сценария покупки. |
+| 5.1 KISS — «делай проще» | [SalesService.createOrder](https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign/blob/lab-3/Lab%20Work%20%E2%84%963/src/server/services/sales.service.ts) | `if (!orderId) throw new ConflictException({ code: "SLOT_UNAVAILABLE", message: "Нет мест на выбранный сеанс" });` | Если бронь не создана, сервис сразу возвращает HTTP 409. Платёжная сессия открывается только для заказа с занятыми местами. |
+| 5.2 YAGNI — «не понадобится — не делай» | [JobPublisher.enqueueTurnstileSync](https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign/blob/lab-3/Lab%20Work%20%E2%84%963/src/server/queue/job-publisher.ts) | `this.pending.set(orderId, { ticketIds });` | Для завершения покупки достаточно поставить одну задачу с идентификаторами билетов. Обмен с устройствами относится к фоновому воркеру из модели C4. |
+| 5.3 DRY — «не повторяйся» | [TicketRepository.cancelPendingOrder](https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign/blob/lab-3/Lab%20Work%20%E2%84%963/src/server/repositories/ticket.repository.ts) | `await this.cancelPendingOrder(orderId, tx);` | При отклонённом платеже и при сбое создания сессии один метод отменяет заказ и возвращает места. Условие `status = 'PENDING'` защищает от повторного освобождения. |
+| 5.4 SRP — единственная ответственность | [PricingService.calculatePrice](https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign/blob/lab-3/Lab%20Work%20%E2%84%963/src/server/domain/pricing.service.ts) | `const discount = Math.round(base * tariff.discountBasisPoints / 10_000);` | Правило округления скидки сосредоточено в расчёте цены. Его можно проверить на сумме в копейках отдельно от бронирования, HTTP и платежей. |
+| 5.5 OCP — открытость/закрытость | [Выбор льготы в TicketRepository](https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign/blob/lab-3/Lab%20Work%20%E2%84%963/src/server/repositories/ticket.repository.ts) | `ON link.ticket_type_id = tt.id AND d.benefit_code = $2` | Новую процентную льготу добавляют записью с кодом, ставкой и сроком действия и связывают с нужным типом билета. Формула цены и сценарий покупки остаются общими для всех таких льгот. |
+| 5.6 LSP — подстановка Барбары Лисков | [Контрактный тест покупки](https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign/blob/lab-3/Lab%20Work%20%E2%84%963/src/tests/sales.test.ts) | `for (const gateway of [new PaymentClient(), new RecordingGateway()]) {` | Обе реализации возвращают идентификатор и ссылку на платёжную сессию. Один и тот же HTTP-тест с каждой из них получает два билета и одну задачу даже после повторного webhook. |
+| 5.7 ISP — разделение интерфейсов | [Интерфейс TariffReader](https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign/blob/lab-3/Lab%20Work%20%E2%84%963/src/server/domain/pricing.service.ts) | `constructor(private readonly tariffs: TariffReader) {}` | Для расчёта цены нужен только метод чтения тарифа и льготы. В тесте округления достаточно предоставить этот метод. |
+| 5.8 DIP — инверсия зависимостей | [Конструктор SalesService](https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign/blob/lab-3/Lab%20Work%20%E2%84%963/src/server/services/sales.service.ts) | `private readonly payments: PaymentGateway,` | Сервис продаж создаёт платёж через контракт. Конкретный адаптер передаётся при сборке приложения, поэтому его можно заменить в тесте без изменения сценария покупки. |
 
-**Самопроверка:** Сборка TypeScript и семь тестов прошли успешно. В сквозной проверке заказ двух билетов по 500 ₽ с льготой 20 % получил сумму 800 ₽. После подтверждения платежа API вернул два билета. При двух одновременных запросах на последние места один заказ был создан, второй получил HTTP 409. Отклонение платежа освободило места для следующей покупки. [Запуск и тестирование](./README.md)
+**Самопроверка:** Сборка TypeScript и семь тестов прошли успешно. В сквозной проверке заказ двух билетов по 500 ₽ с льготой 20 % получил сумму 800 ₽. После подтверждения платежа API вернул два билета. При двух одновременных запросах на последние места один заказ был создан, второй получил HTTP 409. Отклонение платежа освободило места для следующей покупки. [Запуск и тестирование](https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign/blob/lab-3/Lab%20Work%20%E2%84%963/src/README.md)
 
 ---
 
@@ -303,7 +303,7 @@ erDiagram
 
 **Что это:** SoC разделяет программу на части, каждая из которых решает свой круг задач и может изменяться по своей причине.
 
-**Применимость в проекте:** При получении результата оплаты контроллер проверяет подпись уведомления. Сервис продаж решает, когда отправить билеты в очередь, а репозиторий в одной транзакции обновляет заказ и платёж и выпускает билеты. [Контроллер](./src/server/controllers/sales.controller.ts) | [Сервис продаж](./src/server/services/sales.service.ts) | [Репозиторий](./src/server/repositories/ticket.repository.ts)
+**Применимость в проекте:** При получении результата оплаты контроллер проверяет подпись уведомления. Сервис продаж решает, когда отправить билеты в очередь, а репозиторий в одной транзакции обновляет заказ и платёж и выпускает билеты. [Контроллер](https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign/blob/lab-3/Lab%20Work%20%E2%84%963/src/server/controllers/sales.controller.ts) | [Сервис продаж](https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign/blob/lab-3/Lab%20Work%20%E2%84%963/src/server/services/sales.service.ts) | [Репозиторий](https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign/blob/lab-3/Lab%20Work%20%E2%84%963/src/server/repositories/ticket.repository.ts)
 
 **Заключение:** применяем SoC. Если платёжный сервис изменит формат подписи, потребуется изменить проверку на входе. Правила выпуска билетов при этом можно проверять прежними тестами.
 
@@ -311,7 +311,7 @@ erDiagram
 
 **Что это:** MVP - минимальная версия продукта, с которой пользователь может решить основную задачу и дать обратную связь.
 
-**Применимость в проекте:** Для первой версии выбрана одна задача посетителя - купить билет на сеанс. В учебной демонстрации можно оформить заказ со скидкой, подтвердить оплату через имитатор и получить коды билетов. Экскурсии и управление событиями относятся к следующим версиям. [Демонстрация покупки](./tests/demo.ts)
+**Применимость в проекте:** Для первой версии выбрана одна задача посетителя - купить билет на сеанс. В учебной демонстрации можно оформить заказ со скидкой, подтвердить оплату через имитатор и получить коды билетов. Экскурсии и управление событиями относятся к следующим версиям. [Демонстрация покупки](https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign/blob/lab-3/Lab%20Work%20%E2%84%963/src/tests/demo.ts)
 
 **Заключение:** применяем MVP для выбора объёма первой версии. Этот сценарий можно целиком показать посетителю и выяснить, понятно ли ему, когда покупка завершена и где получить билет.
 
@@ -319,6 +319,6 @@ erDiagram
 
 **Что это:** PoC - небольшой эксперимент для проверки технического предположения с заранее определённым критерием успеха.
 
-**Применимость в проекте:** Проверяем, защищает ли условное обновление остатка от двойной продажи. Тест одновременно отправляет два HTTP-запроса, каждый на последние два места одного сеанса. На встроенной базе PGlite один запрос получает HTTP 201, второй - HTTP 409 с кодом `SLOT_UNAVAILABLE`. [Сквозной тест](./tests/sales.test.ts)
+**Применимость в проекте:** Проверяем, защищает ли условное обновление остатка от двойной продажи. Тест одновременно отправляет два HTTP-запроса, каждый на последние два места одного сеанса. На встроенной базе PGlite один запрос получает HTTP 201, второй - HTTP 409 с кодом `SLOT_UNAVAILABLE`. [Сквозной тест](https://github.com/brokenbytheway/HSE-SoftwareSystemArchitectureDesign/blob/lab-3/Lab%20Work%20%E2%84%963/src/tests/sales.test.ts)
 
 **Заключение:** применяем PoC. Результат подтверждает, что в проверенном сценарии места получает только один заказ. Такой критерий можно повторно проверить при подключении отдельного сервера PostgreSQL.
