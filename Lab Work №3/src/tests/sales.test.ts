@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test, TestContext } from "node:test";
 import { randomUUID } from "node:crypto";
-import { PaymentClient, PaymentGateway } from "../src/server/integrations/payment.client";
-import { PricingService } from "../src/server/domain/pricing.service";
+import { PaymentClient, PaymentGateway } from "../server/integrations/payment.client";
+import { PricingService } from "../server/domain/pricing.service";
 import { startLab } from "./client";
 
 async function setup(t: TestContext, payments?: PaymentGateway) {
